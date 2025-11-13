@@ -1,0 +1,52 @@
+ALGORITHM Sum_Distinct_Elements
+// Declare variable 
+VAR 
+Set1 :  ARRAY_OF INTEGER[4];
+Set2 :  ARRAY_OF INTEGER[5];
+i , j , sum : INTEGER ;
+found : BOOLEAN ;
+
+BEGIN 
+    // Start
+
+// Initialize  arrays 
+
+Set1 :={3,1,7,9};
+Set2 :={2,4,1,9,3};
+sum:=0;
+
+// found elements that are in array 1 but not in array 2
+
+FOR i := 0 TO  length(Set1) - 1 DO
+    found := False ;
+    FOR j := 0 To length(Set2) - 1 DO
+        IF Set1[i]=Set2[j] THEN 
+            found := True
+        END_IF
+    FOR_END
+    IF found := False THEN
+       sum := sum + Set1[i]
+    END_IF
+END_FOR
+
+
+// found elements that are in array 2 but not in array 1
+
+FOR j := 0 TO  length(Set2) - 1 DO
+    found := False ;
+    FOR i := 0 To length(Set1) - 1 DO
+        IF Set2[j]=Set1[i] THEN 
+            found := True
+        END_IF
+    FOR_END
+    IF found := False THEN
+       sum := sum + Set2[j]
+    END_IF
+END_FOR
+
+
+// Display result
+
+write("Sum Distinct Elements : ", sum);
+
+END
